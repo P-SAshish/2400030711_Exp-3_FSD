@@ -3,20 +3,31 @@ package com.kluniversity;
 public class Main {
     public static void main(String[] args) {
 
-        // INSERT multiple products
-        ProductCRUD.addProduct(new Product("Laptop", "Electronics", 75000, 10));
-        ProductCRUD.addProduct(new Product("Mouse", "Electronics", 500, 50));
-        ProductCRUD.addProduct(new Product("Desk", "Furniture", 8000, 5));
-        ProductCRUD.addProduct(new Product("Notebook", "Stationery", 50, 200));
-        ProductCRUD.addProduct(new Product("Pen", "Stationery", 10, 500));
+        // Add extra products for HQL demo
+        ProductCRUD.addProduct(new Product("Keyboard", "Electronics", 1500, 30));
+        ProductCRUD.addProduct(new Product("Monitor", "Electronics", 12000, 15));
+        ProductCRUD.addProduct(new Product("Chair", "Furniture", 5000, 8));
+        ProductCRUD.addProduct(new Product("Pencil", "Stationery", 5, 1000));
 
-        // READ
-        ProductCRUD.getProduct(1);
+        // Sorting
+        HQLOperations.sortByPriceAsc();
+        HQLOperations.sortByPriceDesc();
+        HQLOperations.sortByQuantityDesc();
 
-        // UPDATE
-        ProductCRUD.updateProduct(1, 70000, 8);
+        // Pagination
+        HQLOperations.paginationFirst3();
+        HQLOperations.paginationNext3();
 
-        // DELETE
-        ProductCRUD.deleteProduct(4);
+        // Aggregates
+        HQLOperations.countTotal();
+        HQLOperations.countInStock();
+        HQLOperations.minMaxPrice();
+        HQLOperations.groupByDescription();
+
+        // Filter & LIKE
+        HQLOperations.filterByPriceRange(100, 10000);
+        HQLOperations.likeStartsWith("M");
+        HQLOperations.likeEndsWith("k");
+        HQLOperations.likeContains("e");
     }
 }
